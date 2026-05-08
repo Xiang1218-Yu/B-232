@@ -18,7 +18,6 @@ Page({
   },
 
   onShow() {
-    // Check if user logged in
     const user = app.globalData.userInfo;
     if (!user) {
       wx.redirectTo({ url: '/pages/auth/login' });
@@ -32,12 +31,52 @@ Page({
     this.loadTasks();
   },
 
+  // 根据任务截止日期计算剩余天数和到期状态
+  // 返回 { remainDays: Number, deadlineStatus: 'expired' | 'expiring' | 'normal' }
+  calcDeadlineInfo(deadline, warnDays) {
+    if (!deadline) {
+      return { remainDays: null, deadlineStatus: 'normal' };
+    }
+    // 格式校验：deadline 必须为合法的日期时间戳或日期字符串
+    // new Date() 对非法值返回 Invalid Date，其 getTime() 为 NaN
+    const deadlineDate = new Date(deadline);
+    if (isNaN(deadlineDate.getTime())) {
+      return { remainDays: null, deadlineStatus: 'normal' };
+    }
+    // 将截止日期和当前日期都归零到当天零点，避免时分秒干扰天数计算
+    const now = new Date();
+    const nowZero = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    const deadlineZero = new Date(deadlineDate.getFullYear(), deadlineDate.getMonth(), deadlineDate.getDate()).getTime();
+    // 二次校验：归零后的时间戳仍需合法
+    if (isNaN(deadlineZero) || isNaN(nowZero)) {
+      return { remainDays: null, deadlineStatus: 'normal' };
+    }
+    // 计算剩余天数（向上取整，同一天为0天）
+    const remainDays = Math.ceil((deadlineZero - nowZero) / (24 * 60 * 60 * 1000));
+    // 判断到期状态：已过期 / 即将到期 / 正常
+    let deadlineStatus = 'normal';
+    if (remainDays < 0) {
+      deadlineStatus = 'expired';
+    } else if (remainDays <= warnDays) {
+      deadlineStatus = 'expiring';
+    }
+    return { remainDays, deadlineStatus };
+  },
+
   loadTasks() {
     const user = app.globalData.userInfo;
     if (!user) return;
     
     const tasks = Storage.getTasks(user.id);
-    // Sort by create time desc default
+    // 读取预警天数配置
+    const warnDays = app.globalData.warnDays || 3;
+    // 为每个任务计算剩余天数和到期状态
+    tasks.forEach(task => {
+      const info = this.calcDeadlineInfo(task.deadline, warnDays);
+      task.remainDays = info.remainDays;
+      task.deadlineStatus = info.deadlineStatus;
+    });
+    // 按创建时间降序排列
     tasks.sort((a,b) => b.createdAt - a.createdAt);
     
     this.setData({ tasks }, () => {

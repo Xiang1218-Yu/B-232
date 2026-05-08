@@ -46,8 +46,8 @@
     "disableSWC": true
   },
   "compileType": "miniprogram",
-  "libVersion": "2.19.4",
-  "appid": "wxa2c1cd02300424f5",
+  "libVersion": "3.13.2",
+  "appid": "wx2aefbd32eb051c2c",
   "projectname": "TaskNotepadMP",
   "isGameTourist": false,
   "condition": {

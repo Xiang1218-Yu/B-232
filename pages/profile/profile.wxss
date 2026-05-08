@@ -78,3 +78,15 @@
   color: var(--danger-color);
   margin: 60rpx 40rpx;
 }
+
+/* 预警天数输入框：紧凑的数字输入样式 */
+.warn-days-input {
+  width: 100rpx;
+  height: 56rpx;
+  border: 1rpx solid var(--border-color);
+  border-radius: 8rpx;
+  text-align: center;
+  font-size: 28rpx;
+  color: var(--text-primary);
+  background: var(--bg-color);
+}
