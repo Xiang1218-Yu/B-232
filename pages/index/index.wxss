@@ -86,15 +86,39 @@
   flex: 1;
 }
 
+.task-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10rpx;
+}
+
 .task-title {
   font-size: 30rpx;
-  margin-bottom: 10rpx;
   color: var(--text-primary);
+  flex: 1;
 }
 
 .task-title.done-text {
   text-decoration: line-through;
   color: var(--text-secondary);
+}
+
+.deadline-badge {
+  font-size: 18rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 12rpx;
+  color: #fff;
+  font-weight: bold;
+  margin-left: 10rpx;
+}
+
+.deadline-badge-warning {
+  background-color: var(--warn-color);
+}
+
+.deadline-badge-expired {
+  background-color: var(--danger-color);
 }
 
 .task-meta-row {
@@ -125,10 +149,42 @@
   background-color: #81c784;
 }
 
+.deadline-info {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+}
+
 .date-text {
   font-size: 22rpx;
   color: var(--text-secondary);
-  margin-left: auto;
+}
+
+.days-text {
+  font-size: 22rpx;
+  color: var(--text-secondary);
+  margin-left: 10rpx;
+}
+
+.days-text-warning {
+  color: var(--warn-color);
+  font-weight: bold;
+}
+
+.days-text-expired {
+  color: var(--danger-color);
+  font-weight: bold;
+}
+
+/* 任务卡片高亮样式 */
+.task-card.deadline-warning {
+  background-color: rgba(255, 152, 0, 0.08);
+  border-left: 4rpx solid var(--warn-color);
+}
+
+.task-card.deadline-expired {
+  background-color: rgba(244, 67, 54, 0.08);
+  border-left: 4rpx solid var(--danger-color);
 }
 
 .fab {

@@ -72,6 +72,27 @@
   font-family: monospace;
 }
 
+.warning-days-input {
+  display: flex;
+  align-items: center;
+}
+
+.days-input {
+  width: 80rpx;
+  padding: 8rpx 12rpx;
+  text-align: center;
+  border: 1rpx solid var(--border-color);
+  border-radius: 8rpx;
+  font-size: 28rpx;
+  color: var(--text-primary);
+}
+
+.days-suffix {
+  margin-left: 8rpx;
+  color: var(--text-secondary);
+  font-size: 26rpx;
+}
+
 .logout-btn {
   background-color: var(--bg-color);
   border: 1rpx solid var(--border-color);

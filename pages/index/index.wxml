@@ -32,18 +32,35 @@
   <!-- Task List -->
   <scroll-view scroll-y class="task-list-scroll">
     <block wx:if="{{filteredTasks.length > 0}}">
-      <view class="task-card card" wx:for="{{filteredTasks}}" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}">
+      <view 
+        class="task-card card {{item.status === 0 ? 'deadline-' + item.deadlineStatus : ''}}" 
+        wx:for="{{filteredTasks}}" 
+        wx:key="id" 
+        bindtap="goToDetail" 
+        data-id="{{item.id}}"
+      >
         <view class="task-left">
            <view class="task-checkbox {{item.status === 1 ? 'checked' : ''}}" catchtap="toggleTaskStatus" data-id="{{item.id}}">
               <block wx:if="{{item.status === 1}}">✓</block>
            </view>
         </view>
         <view class="task-content">
-           <view class="task-title {{item.status === 1 ? 'done-text' : ''}}">{{item.title}}</view>
+           <view class="task-title-row">
+              <view class="task-title {{item.status === 1 ? 'done-text' : ''}}">{{item.title}}</view>
+              <!-- 过期或预警标记 -->
+              <view wx:if="{{item.deadline && item.deadlineStatus !== 'normal' && item.status !== 1}}" class="deadline-badge deadline-badge-{{item.deadlineStatus}}">
+                <block wx:if="{{item.deadlineStatus === 'expired'}}">过期</block>
+                <block wx:elif="{{item.deadlineStatus === 'warning'}}">预警</block>
+              </view>
+           </view>
            <view class="task-meta-row">
               <view class="badge type-badge">{{item.type}}</view>
               <view class="badge priority-badge {{item.priority}}">{{item.priority}}</view>
-              <text class="date-text" wx:if="{{item.deadline}}">Due: {{fmt.formatDate(item.deadline)}}</text>
+              <!-- 截止日期和剩余天数 -->
+              <view wx:if="{{item.deadline}}" class="deadline-info">
+                <text class="date-text">Due: {{fmt.formatDate(item.deadline)}}</text>
+                <text class="days-text days-text-{{item.deadlineStatus}}" wx:if="{{item.deadlineDisplay}}">{{item.deadlineDisplay}}</text>
+              </view>
            </view>
         </view>
       </view>

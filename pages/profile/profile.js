@@ -7,6 +7,7 @@ Page({
     user: null,
     initials: '',
     isEyeProtect: false,
+    warningDays: 3,
     themeClass: ''
   },
   
@@ -19,11 +20,17 @@ Page({
     
     // Initials
     const initials = user.nickname ? user.nickname.substring(0,2).toUpperCase() : 'U';
+    
+    // 获取预警天数配置，默认3天
+    const warningDays = user.settings?.warningDays !== undefined 
+      ? user.settings.warningDays 
+      : 3;
 
     this.setData({
       user,
       initials,
       isEyeProtect: app.globalData.isEyeProtect,
+      warningDays,
       themeClass: app.globalData.isEyeProtect ? 'theme-eye-protect' : ''
     });
   },
@@ -38,6 +45,51 @@ Page({
     // Need to trigger re-render on other tabs if they are active? 
     // They check app.globalData in onShow, so switching tabs will update them.
     // For immediate effect on this page, we updated local data.
+  },
+
+  // 更新预警天数
+  updateWarningDays(e) {
+    const inputValue = e.detail.value;
+    
+    // 首先验证是否为有效数字
+    if (!inputValue || isNaN(inputValue)) {
+      wx.showToast({
+        title: '请输入有效的数字',
+        icon: 'none'
+      });
+      // 恢复为之前的有效值
+      this.setData({ warningDays: this.data.warningDays });
+      return;
+    }
+    
+    const days = parseInt(inputValue);
+    
+    // 验证输入，确保在1-30天之间
+    if (days < 1 || days > 30) {
+      wx.showToast({
+        title: '请输入1-30天',
+        icon: 'none'
+      });
+      return;
+    }
+    
+    // 更新全局和存储
+    if (app.globalData.userInfo) {
+      const user = app.globalData.userInfo;
+      user.settings = user.settings || {};
+      user.settings.warningDays = days;
+      wx.setStorageSync('currentUser', user);
+      
+      // 也更新用户列表中的配置
+      const users = wx.getStorageSync('users') || [];
+      const index = users.findIndex(u => u.username === user.username);
+      if (index > -1) {
+        users[index] = user;
+        wx.setStorageSync('users', users);
+      }
+    }
+    
+    this.setData({ warningDays: days });
   },
 
   backupData() {
