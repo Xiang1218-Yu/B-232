@@ -25,6 +25,23 @@
        </view>
        <switch checked="{{isEyeProtect}}" bindchange="toggleEyeMode" color="{{themeClass ? '#795548' : '#07c160'}}"/>
     </view>
+    <view class="divider"></view>
+    <!-- 预警天数配置项：控制任务列表中"即将到期"高亮的提前天数 -->
+    <view class="menu-item flex-between">
+       <view class="flex-row">
+         <view class="icon-box">⏰</view>
+         <text>Deadline Warning (Days)</text>
+       </view>
+       <input
+         class="warn-days-input"
+         type="number"
+         value="{{warnDays}}"
+         bindinput="onWarnDaysInput"
+         bindconfirm="onWarnDaysConfirm"
+         bindblur="onWarnDaysConfirm"
+         placeholder="3"
+       />
+    </view>
   </view>
 
   <!-- Data Management -->

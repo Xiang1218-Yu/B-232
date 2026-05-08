@@ -128,7 +128,50 @@
 .date-text {
   font-size: 22rpx;
   color: var(--text-secondary);
-  margin-left: auto;
+}
+
+/* === 到期状态高亮样式 === */
+
+/* 已过期卡片：左侧红色边框 + 浅红背景 */
+.card-expired {
+  border-left: 6rpx solid var(--danger-color);
+  background: linear-gradient(135deg, rgba(255, 77, 79, 0.06) 0%, var(--card-bg) 100%);
+}
+
+/* 即将到期卡片：左侧橙色边框 + 浅橙背景 */
+.card-expiring {
+  border-left: 6rpx solid var(--warn-color);
+  background: linear-gradient(135deg, rgba(250, 173, 20, 0.06) 0%, var(--card-bg) 100%);
+}
+
+/* 到期天数标签通用样式 */
+.deadline-badge {
+  margin-left: 10rpx;
+  font-weight: 600;
+}
+
+/* 已过期标签：红色背景 */
+.expired-badge {
+  background-color: var(--danger-color);
+  animation: pulse-expired 2s infinite;
+}
+
+/* 即将到期标签：橙色背景 */
+.expiring-badge {
+  background-color: var(--warn-color);
+  animation: pulse-expiring 2s infinite;
+}
+
+/* 已过期脉冲动画：红色呼吸效果提醒用户 */
+@keyframes pulse-expired {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+/* 即将到期脉冲动画：橙色呼吸效果 */
+@keyframes pulse-expiring {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.75; }
 }
 
 .fab {

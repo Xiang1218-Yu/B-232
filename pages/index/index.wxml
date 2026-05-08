@@ -32,7 +32,8 @@
   <!-- Task List -->
   <scroll-view scroll-y class="task-list-scroll">
     <block wx:if="{{filteredTasks.length > 0}}">
-      <view class="task-card card" wx:for="{{filteredTasks}}" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}">
+      <!-- 任务卡片：通过 deadlineStatus 控制高亮样式（expired=已过期 / expiring=即将到期 / normal=正常） -->
+      <view class="task-card card {{item.deadlineStatus === 'expired' ? 'card-expired' : (item.deadlineStatus === 'expiring' ? 'card-expiring' : '')}}" wx:for="{{filteredTasks}}" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}">
         <view class="task-left">
            <view class="task-checkbox {{item.status === 1 ? 'checked' : ''}}" catchtap="toggleTaskStatus" data-id="{{item.id}}">
               <block wx:if="{{item.status === 1}}">✓</block>
@@ -43,7 +44,14 @@
            <view class="task-meta-row">
               <view class="badge type-badge">{{item.type}}</view>
               <view class="badge priority-badge {{item.priority}}">{{item.priority}}</view>
-              <text class="date-text" wx:if="{{item.deadline}}">Due: {{fmt.formatDate(item.deadline)}}</text>
+              <!-- 截止日期行：显示日期 + 剩余天数/已过期标签 -->
+              <block wx:if="{{item.deadline}}">
+                <text class="date-text">Due: {{fmt.formatDate(item.deadline)}}</text>
+                <!-- 已过期标签：红色背景显示"已过期 X天" -->
+                <view class="badge deadline-badge expired-badge" wx:if="{{item.deadlineStatus === 'expired'}}">Expired {{-item.remainDays}}d</view>
+                <!-- 即将到期标签：橙色背景显示"剩余 X天" -->
+                <view class="badge deadline-badge expiring-badge" wx:elif="{{item.deadlineStatus === 'expiring'}}">{{item.remainDays}}d left</view>
+              </block>
            </view>
         </view>
       </view>
