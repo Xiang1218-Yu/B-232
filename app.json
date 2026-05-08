@@ -1,0 +1,43 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/stats/stats",
+    "pages/profile/profile",
+    "pages/auth/login",
+    "pages/auth/register",
+    "pages/task/edit"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTitleText": "TaskNote",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#07c160",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "Tasks",
+        "iconPath": "images/tab_task.png",
+        "selectedIconPath": "images/tab_task_active.png"
+      },
+      {
+        "pagePath": "pages/stats/stats",
+        "text": "Stats",
+        "iconPath": "images/tab_stats.png",
+        "selectedIconPath": "images/tab_stats_active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "Me",
+        "iconPath": "images/tab_me.png",
+        "selectedIconPath": "images/tab_me_active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

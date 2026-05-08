@@ -1,0 +1,34 @@
+<!-- pages/auth/register.wxml -->
+<view class="container auth-container {{themeClass}}">
+  <view class="card auth-card">
+    <view class="logo-area">
+      <text class="app-title">New Account</text>
+    </view>
+
+    <view class="input-group">
+      <text class="label">Username</text>
+      <input class="input" placeholder="Choose a username" model:value="{{username}}" />
+    </view>
+
+    <view class="input-group">
+      <text class="label">Nickname</text>
+      <input class="input" placeholder="Your display name" model:value="{{nickname}}" />
+    </view>
+
+    <view class="input-group">
+      <text class="label">Password</text>
+      <input class="input" password placeholder="Create password" model:value="{{password}}" />
+    </view>
+    
+    <view class="input-group">
+      <text class="label">Confirm Password</text>
+      <input class="input" password placeholder="Repeat password" model:value="{{confirmPassword}}" />
+    </view>
+
+    <view class="btn block" bindtap="handleRegister">Register</view>
+
+    <view class="text-center mt-30">
+      <text class="link-text" bindtap="goBack">Back to Login</text>
+    </view>
+  </view>
+</view>

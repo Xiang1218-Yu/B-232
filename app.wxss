@@ -1,0 +1,94 @@
+/** app.wxss */
+page {
+  /* Default Theme (Cool/Standard) */
+  --bg-color: #f0f2f5;
+  --text-primary: #333333;
+  --text-secondary: #666666;
+  --primary-color: #07c160;
+  --card-bg: #ffffff;
+  --border-color: #eeeeee;
+  --danger-color: #ff4d4f;
+  --warn-color: #faad14;
+  
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica,
+    Segoe UI, Arial, Roboto, 'PingFang SC', 'miui', 'Hiragino Sans GB', 'Microsoft Yahei',
+    sans-serif;
+  box-sizing: border-box;
+}
+
+/* Eye Protection Theme (Warm) */
+.theme-eye-protect {
+  --bg-color: #f5eedc; /* Warm beige background */
+  --text-primary: #5d4037; /* Warm brown text */
+  --text-secondary: #8d6e63;
+  --primary-color: #795548; /* Brownish primary */
+  --card-bg: #fffaf0; /* Slightly lighter warm card */
+  --border-color: #efebe9;
+  --danger-color: #d32f2f;
+  --warn-color: #f57c00;
+}
+
+.container {
+  min-height: 100vh;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding-bottom: 30rpx;
+  transition: all 0.3s ease;
+}
+
+/* Common Utilities */
+.card {
+  background: var(--card-bg);
+  border-radius: 12rpx;
+  padding: 24rpx;
+  margin: 20rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.05);
+}
+
+.btn {
+  background: var(--primary-color);
+  color: #fff;
+  padding: 20rpx 0;
+  border-radius: 8rpx;
+  text-align: center;
+  font-size: 32rpx;
+  font-weight: 500;
+  margin: 20rpx;
+}
+
+.btn:active {
+  opacity: 0.9;
+}
+
+.input-group {
+  margin-bottom: 30rpx;
+}
+
+.label {
+  display: block;
+  font-size: 28rpx;
+  color: var(--text-secondary);
+  margin-bottom: 10rpx;
+}
+
+.input {
+  background: var(--card-bg);
+  border: 1rpx solid var(--border-color);
+  padding: 16rpx;
+  border-radius: 8rpx;
+  color: var(--text-primary);
+}
+
+.flex-row {
+  display: flex;
+  align-items: center;
+}
+
+.flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}

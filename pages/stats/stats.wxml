@@ -1,0 +1,50 @@
+<!-- pages/stats/stats.wxml -->
+<view class="container {{themeClass}}">
+  <view class="header">
+    <text class="title">My Productivity</text>
+  </view>
+
+  <!-- Big Counter -->
+  <view class="card summary-card">
+    <view class="stat-item">
+      <text class="num">{{total}}</text>
+      <text class="label">Total</text>
+    </view>
+    <view class="divider"></view>
+    <view class="stat-item">
+      <text class="num done">{{completed}}</text>
+      <text class="label">Completed</text>
+    </view>
+    <view class="divider"></view>
+    <view class="stat-item">
+      <text class="num todo">{{pending}}</text>
+      <text class="label">Pending</text>
+    </view>
+  </view>
+
+  <!-- Progress Bar -->
+  <view class="card progress-card">
+    <view class="flex-between mb-10">
+      <text class="section-title">Completion Rate</text>
+      <text class="percent">{{completionRate}}%</text>
+    </view>
+    <view class="progress-bar-bg">
+      <view class="progress-bar-fill" style="width:{{completionRate}}%"></view>
+    </view>
+  </view>
+
+  <!-- Stats By Type -->
+  <view class="card type-stats-card">
+    <text class="section-title mb-20 block">By Category</text>
+    
+    <block wx:for="{{typeStats}}" wx:key="type">
+       <view class="type-row">
+          <text class="type-name">{{item.type}}</text>
+          <view class="type-bar-container">
+            <view class="type-bar" style="width:{{item.percent}}%"></view>
+          </view>
+          <text class="type-count">{{item.count}} / {{item.total}}</text>
+       </view>
+    </block>
+  </view>
+</view>

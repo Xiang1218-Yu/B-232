@@ -1,0 +1,25 @@
+<!-- pages/auth/login.wxml -->
+<view class="container auth-container {{themeClass}}">
+  <view class="card auth-card">
+    <view class="logo-area">
+      <text class="app-title">TaskNote</text>
+      <text class="app-subtitle">Your Personal Task Manager</text>
+    </view>
+
+    <view class="input-group">
+      <text class="label">Username</text>
+      <input class="input" placeholder="Username" model:value="{{username}}" auto-focus />
+    </view>
+
+    <view class="input-group">
+      <text class="label">Password</text>
+      <input class="input" password placeholder="Password" model:value="{{password}}" />
+    </view>
+
+    <view class="btn block" bindtap="handleLogin">Login</view>
+
+    <view class="text-center mt-30">
+      <text class="link-text" bindtap="goToRegister">Create an Account</text>
+    </view>
+  </view>
+</view>

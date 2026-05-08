@@ -1,0 +1,60 @@
+<!-- pages/index/index.wxml -->
+<wxs src="../../utils/format.wxs" module="fmt" />
+<view class="container {{themeClass}}">
+  
+  <!-- Header / Search -->
+  <view class="header-section">
+    <view class="search-box">
+       <icon type="search" size="14" color="#999"/>
+       <input class="search-input" placeholder="Search tasks..." bindinput="onSearchInput" value="{{searchQuery}}" />
+    </view>
+  </view>
+
+  <!-- Type Filters -->
+  <scroll-view scroll-x class="filter-scroll">
+    <view class="filter-item {{currentType === 'All' ? 'active' : ''}}" bindtap="switchType" data-type="All">All</view>
+    <view class="filter-item {{currentType === 'Work' ? 'active' : ''}}" bindtap="switchType" data-type="Work">Work</view>
+    <view class="filter-item {{currentType === 'Study' ? 'active' : ''}}" bindtap="switchType" data-type="Study">Study</view>
+    <view class="filter-item {{currentType === 'Life' ? 'active' : ''}}" bindtap="switchType" data-type="Life">Life</view>
+    <view class="filter-item {{currentType === 'Other' ? 'active' : ''}}" bindtap="switchType" data-type="Other">Other</view>
+  </scroll-view>
+
+  <!-- Priority & Status Sort/Filter -->
+  <view class="sub-filter-row">
+    <picker range="{{['All Priorities', 'High', 'Medium', 'Low']}}" bindchange="onPriorityChange">
+       <view class="picker-label">Priority: {{priorityFilter || 'All'}} ▾</view>
+    </picker>
+    <view class="status-toggle" bindtap="toggleShowDone">
+       {{showDone ? 'Hide Done' : 'Show Done'}}
+    </view>
+  </view>
+
+  <!-- Task List -->
+  <scroll-view scroll-y class="task-list-scroll">
+    <block wx:if="{{filteredTasks.length > 0}}">
+      <view class="task-card card" wx:for="{{filteredTasks}}" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}">
+        <view class="task-left">
+           <view class="task-checkbox {{item.status === 1 ? 'checked' : ''}}" catchtap="toggleTaskStatus" data-id="{{item.id}}">
+              <block wx:if="{{item.status === 1}}">✓</block>
+           </view>
+        </view>
+        <view class="task-content">
+           <view class="task-title {{item.status === 1 ? 'done-text' : ''}}">{{item.title}}</view>
+           <view class="task-meta-row">
+              <view class="badge type-badge">{{item.type}}</view>
+              <view class="badge priority-badge {{item.priority}}">{{item.priority}}</view>
+              <text class="date-text" wx:if="{{item.deadline}}">Due: {{fmt.formatDate(item.deadline)}}</text>
+           </view>
+        </view>
+      </view>
+    </block>
+    <view class="empty-state" wx:else>
+      <text>No tasks found.</text>
+    </view>
+  </scroll-view>
+
+  <!-- FAB -->
+  <view class="fab" bindtap="addTask">
+    <text>+</text>
+  </view>
+</view>

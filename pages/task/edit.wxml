@@ -1,0 +1,62 @@
+<!-- pages/task/edit.wxml -->
+<wxs src="../../utils/format.wxs" module="fmt" />
+<view class="container {{themeClass}}">
+  <view class="card form-card">
+    
+    <!-- Title -->
+    <view class="form-group">
+      <text class="label">Title</text>
+      <input class="input" placeholder="What needs to be done?" model:value="{{title}}" />
+    </view>
+
+    <!-- Description -->
+    <view class="form-group">
+      <text class="label">Description (Optional)</text>
+      <textarea class="textarea input" placeholder="Add details..." model:value="{{desc}}" auto-height />
+    </view>
+
+    <!-- Type -->
+    <view class="form-group">
+      <text class="label">Type</text>
+      <view class="tag-row">
+        <view wx:for="{{['Work', 'Study', 'Life', 'Other']}}" wx:key="*this"
+          class="tag-item {{type === item ? 'selected' : ''}}"
+          bindtap="selectType"
+          data-value="{{item}}">
+          {{item}}
+        </view>
+      </view>
+    </view>
+
+    <!-- Priority -->
+    <view class="form-group">
+      <text class="label">Priority</text>
+      <radio-group class="radio-group" bindchange="onPriorityChange">
+         <label class="radio-label" wx:for="{{['Low', 'Medium', 'High']}}" wx:key="*this">
+           <radio value="{{item}}" checked="{{priority===item}}" color="{{item==='High'?'#ff4d4f':(item==='Medium'?'#faad14':'#81c784')}}"/>{{item}}
+         </label>
+      </radio-group>
+    </view>
+
+    <!-- Deadline -->
+    <view class="form-group">
+      <text class="label">Deadline</text>
+      <view class="flex-row">
+        <picker mode="date" value="{{date}}" bindchange="bindDateChange">
+           <view class="picker-display">{{date || 'Select Date'}}</view>
+        </picker>
+        <view style="width:20rpx"></view>
+        <picker mode="time" value="{{time}}" bindchange="bindTimeChange">
+           <view class="picker-display">{{time || 'Select Time'}}</view>
+        </picker>
+      </view>
+    </view>
+    
+    <!-- Buttons -->
+    <view class="btn-row">
+      <button class="btn-save" bindtap="saveTask">Save Task</button>
+      <button class="btn-delete" wx:if="{{isEdit}}" bindtap="deleteTask">Delete</button>
+    </view>
+    
+  </view>
+</view>

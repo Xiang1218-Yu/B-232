@@ -1,0 +1,69 @@
+/* pages/task/edit.wxss */
+.form-card {
+  padding: 30rpx;
+}
+
+.form-group {
+  margin-bottom: 40rpx;
+}
+
+.textarea {
+  width: 100%;
+  min-height: 100rpx;
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.tag-item {
+  padding: 10rpx 30rpx;
+  border: 1rpx solid var(--border-color);
+  border-radius: 30rpx;
+  margin-right: 20rpx;
+  color: var(--text-secondary);
+  font-size: 28rpx;
+}
+
+.tag-item.selected {
+  background: var(--primary-color);
+  color: #fff;
+  border-color: var(--primary-color);
+}
+
+.radio-group {
+  display: flex;
+}
+.radio-label {
+  margin-right: 40rpx;
+  display: flex;
+  align-items: center;
+  font-size: 28rpx;
+}
+
+.picker-display {
+  background: var(--bg-color);
+  padding: 20rpx 30rpx;
+  border-radius: 8rpx;
+  border: 1rpx solid var(--border-color);
+  min-width: 200rpx;
+  text-align: center;
+}
+
+.btn-row {
+  margin-top: 60rpx;
+}
+
+.btn-save {
+  background: var(--primary-color);
+  color: #fff;
+  border: none;
+  margin-bottom: 30rpx;
+}
+
+.btn-delete {
+  background: var(--bg-color); /* Light grey or white */
+  color: var(--danger-color);
+  border: 1rpx solid var(--danger-color);
+}

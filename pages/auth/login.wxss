@@ -1,0 +1,43 @@
+/* pages/auth/login.wxss */
+.auth-container {
+  justify-content: center;
+  align-items: center;
+  background-color: var(--bg-color);
+}
+
+.auth-card {
+  width: 80%;
+  padding: 40rpx;
+}
+
+.logo-area {
+  text-align: center;
+  margin-bottom: 50rpx;
+}
+
+.app-title {
+  display: block;
+  font-size: 48rpx;
+  font-weight: bold;
+  color: var(--primary-color);
+  margin-bottom: 10rpx;
+}
+
+.app-subtitle {
+  font-size: 28rpx;
+  color: var(--text-secondary);
+}
+
+.link-text {
+  font-size: 28rpx;
+  color: var(--primary-color);
+  text-decoration: underline;
+}
+
+.mt-30 {
+  margin-top: 30rpx;
+}
+
+.text-center {
+  text-align: center;
+}

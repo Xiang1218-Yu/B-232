@@ -1,0 +1,155 @@
+/* pages/index/index.wxss */
+.header-section {
+  padding: 20rpx;
+  background-color: var(--card-bg);
+}
+
+.search-box {
+  background: var(--bg-color);
+  border-radius: 30rpx;
+  padding: 10rpx 20rpx;
+  display: flex;
+  align-items: center;
+}
+
+.search-input {
+  flex: 1;
+  margin-left: 10rpx;
+  font-size: 28rpx;
+}
+
+.filter-scroll {
+  white-space: nowrap;
+  padding: 20rpx;
+  background: var(--card-bg);
+  border-bottom: 1rpx solid var(--border-color);
+  /* display: flex; Removed to fix stretching */
+}
+
+.filter-item {
+  display: inline-block;
+  padding: 10rpx 30rpx;
+  border-radius: 30rpx;
+  background: var(--bg-color);
+  margin-right: 20rpx;
+  color: var(--text-secondary);
+  font-size: 26rpx;
+}
+
+.filter-item.active {
+  background: var(--primary-color);
+  color: #fff;
+}
+
+.sub-filter-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 20rpx;
+  font-size: 26rpx;
+  color: var(--text-secondary);
+}
+
+.task-list-scroll {
+  flex: 1;
+  height: 0; 
+  /* Important for flex container scroll */
+  padding-bottom: 120rpx; /* Space for FAB */
+}
+
+.task-card {
+  display: flex;
+  align-items: center;
+}
+
+.task-left {
+  padding-right: 20rpx;
+}
+
+.task-checkbox {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  border: 2rpx solid var(--text-secondary);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--primary-color);
+  font-size: 28rpx;
+}
+
+.task-checkbox.checked {
+  border-color: var(--primary-color);
+  background: rgba(7, 193, 96, 0.1);
+}
+
+.task-content {
+  flex: 1;
+}
+
+.task-title {
+  font-size: 30rpx;
+  margin-bottom: 10rpx;
+  color: var(--text-primary);
+}
+
+.task-title.done-text {
+  text-decoration: line-through;
+  color: var(--text-secondary);
+}
+
+.task-meta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.badge {
+  font-size: 20rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+  margin-right: 10rpx;
+  color: #fff;
+}
+
+.type-badge {
+  background-color: #90a4ae;
+}
+
+.priority-badge.High {
+  background-color: var(--danger-color);
+}
+.priority-badge.Medium {
+  background-color: var(--warn-color);
+}
+.priority-badge.Low {
+  background-color: #81c784;
+}
+
+.date-text {
+  font-size: 22rpx;
+  color: var(--text-secondary);
+  margin-left: auto;
+}
+
+.fab {
+  position: fixed;
+  bottom: 50rpx;
+  right: 40rpx;
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  background: var(--primary-color);
+  color: #fff;
+  font-size: 60rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4rpx 10rpx rgba(0,0,0,0.3);
+  z-index: 100;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 100rpx;
+  color: var(--text-secondary);
+}

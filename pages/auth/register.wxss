@@ -1,0 +1,2 @@
+/* pages/auth/register.wxss */
+@import "login.wxss";

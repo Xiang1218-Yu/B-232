@@ -1,0 +1,80 @@
+/* pages/profile/profile.wxss */
+.profile-header {
+  display: flex;
+  align-items: center;
+  padding: 40rpx;
+}
+
+.avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 60rpx;
+  background-color: var(--primary-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-right: 30rpx;
+}
+
+.nickname {
+  font-size: 36rpx;
+  font-weight: bold;
+  display: block;
+}
+
+.username {
+  font-size: 26rpx;
+  color: var(--text-secondary);
+}
+
+.section-title-row {
+  padding: 20rpx 40rpx 10rpx;
+}
+
+.section-title {
+  font-size: 28rpx;
+  color: var(--text-secondary);
+  font-weight: bold;
+}
+
+.menu-card {
+  padding: 0; 
+  /* Override default padding for list style */
+  overflow: hidden;
+}
+
+.menu-item {
+  padding: 30rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.menu-item:active {
+  background-color: rgba(0,0,0,0.02);
+}
+
+.icon-box {
+  width: 50rpx;
+  text-align: center;
+  margin-right: 20rpx;
+  font-size: 32rpx;
+}
+
+.divider {
+  height: 1rpx;
+  background-color: var(--border-color);
+  margin-left: 30rpx;
+}
+
+.arrow {
+  color: var(--text-secondary);
+  font-family: monospace;
+}
+
+.logout-btn {
+  background-color: var(--bg-color);
+  border: 1rpx solid var(--border-color);
+  color: var(--danger-color);
+  margin: 60rpx 40rpx;
+}

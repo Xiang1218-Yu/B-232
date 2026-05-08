@@ -1,0 +1,7 @@
+{
+  "desc": "About",
+  "rules": [{
+  "action": "allow",
+  "page": "*"
+  }]
+}

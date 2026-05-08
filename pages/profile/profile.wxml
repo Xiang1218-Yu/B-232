@@ -1,0 +1,56 @@
+<!-- pages/profile/profile.wxml -->
+<view class="container {{themeClass}}">
+  
+  <!-- Profile Header -->
+  <view class="profile-header card">
+    <view class="avatar">
+       <text style="color:#fff; font-size:40rpx; font-weight:bold;">{{initials}}</text>
+    </view>
+    <view class="info">
+       <text class="nickname">{{user.nickname || 'User'}}</text>
+       <text class="username">@{{user.username}}</text>
+    </view>
+  </view>
+
+  <!-- Settings -->
+  <view class="section-title-row">
+    <text class="section-title">Settings</text>
+  </view>
+  
+  <view class="card menu-card">
+    <view class="menu-item flex-between">
+       <view class="flex-row">
+         <view class="icon-box">👁</view>
+         <text>Eye Protection Mode</text>
+       </view>
+       <switch checked="{{isEyeProtect}}" bindchange="toggleEyeMode" color="{{themeClass ? '#795548' : '#07c160'}}"/>
+    </view>
+  </view>
+
+  <!-- Data Management -->
+  <view class="section-title-row">
+    <text class="section-title">Data Management</text>
+  </view>
+
+  <view class="card menu-card">
+    <view class="menu-item" bindtap="backupData">
+       <view class="flex-row">
+         <view class="icon-box">☁️</view>
+         <text>Backup Data (Copy to Clipboard)</text>
+       </view>
+       <text class="arrow">></text>
+    </view>
+    <view class="divider"></view>
+    <view class="menu-item" bindtap="restoreData">
+       <view class="flex-row">
+         <view class="icon-box">🔄</view>
+         <text>Restore Data (From Clipboard)</text>
+       </view>
+       <text class="arrow">></text>
+    </view>
+  </view>
+
+  <!-- Logout -->
+  <view class="btn logout-btn" bindtap="handleLogout">Logout</view>
+
+</view>

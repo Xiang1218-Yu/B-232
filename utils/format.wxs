@@ -1,0 +1,22 @@
+var formatDate = function(timestamp) {
+  if (!timestamp) return '';
+  var date = getDate(timestamp);
+  var m = date.getMonth() + 1;
+  var d = date.getDate();
+  return date.getFullYear() + '-' + (m < 10 ? '0' + m : m) + '-' + (d < 10 ? '0' + d : d);
+}
+
+var formatDateTime = function(timestamp) {
+  if (!timestamp) return '';
+  var date = getDate(timestamp);
+  var m = date.getMonth() + 1;
+  var d = date.getDate();
+  var h = date.getHours();
+  var min = date.getMinutes();
+  return date.getFullYear() + '-' + (m < 10 ? '0' + m : m) + '-' + (d < 10 ? '0' + d : d) + ' ' + (h < 10 ? '0' + h : h) + ':' + (min < 10 ? '0' + min : min);
+}
+
+module.exports = {
+  formatDate: formatDate,
+  formatDateTime: formatDateTime
+};
