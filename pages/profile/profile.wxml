@@ -25,6 +25,23 @@
        </view>
        <switch checked="{{isEyeProtect}}" bindchange="toggleEyeMode" color="{{themeClass ? '#795548' : '#07c160'}}"/>
     </view>
+    <view class="divider"></view>
+    <view class="menu-item flex-between">
+       <view class="flex-row">
+         <view class="icon-box">⏰</view>
+         <text>任务预警天数</text>
+       </view>
+       <view class="warning-days-input">
+         <input 
+           type="number" 
+           class="days-input" 
+           value="{{warningDays}}" 
+           bindblur="updateWarningDays" 
+           placeholder="1-30"
+         />
+         <text class="days-suffix">天</text>
+       </view>
+    </view>
   </view>
 
   <!-- Data Management -->

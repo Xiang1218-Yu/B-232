@@ -10,7 +10,8 @@ Page({
     currentType: 'All',
     priorityFilter: 'All Priorities',
     showDone: false,
-    themeClass: ''
+    themeClass: '',
+    warningDays: 3
   },
   
   onLoad() {
@@ -25,11 +26,61 @@ Page({
       return;
     }
 
+    // 获取预警天数配置
+    const warningDays = user.settings?.warningDays !== undefined 
+      ? user.settings.warningDays 
+      : 3;
+
     this.setData({
-      themeClass: app.globalData.isEyeProtect ? 'theme-eye-protect' : ''
+      themeClass: app.globalData.isEyeProtect ? 'theme-eye-protect' : '',
+      warningDays
     });
 
     this.loadTasks();
+  },
+
+  /**
+   * 计算任务的截止日期状态
+   * @param {Number} deadline - 截止日期时间戳
+   * @param {Number} warningDays - 预警天数
+   * @returns {Object} 包含 daysLeft(剩余天数), status(状态: 'normal'|'warning'|'expired')
+   */
+  calculateDeadlineStatus(deadline, warningDays) {
+    if (!deadline) {
+      return { daysLeft: null, status: 'normal', displayText: '' };
+    }
+    
+    // 获取今天0点的时间戳（只比较日期，不比较时间）
+    const now = new Date();
+    const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    const deadlineDate = new Date(deadline);
+    const deadlineStart = new Date(deadlineDate.getFullYear(), deadlineDate.getMonth(), deadlineDate.getDate()).getTime();
+    
+    // 计算相差的天数
+    const diffMs = deadlineStart - todayStart;
+    const daysLeft = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+    
+    let status = 'normal';
+    let displayText = '';
+    
+    if (daysLeft < 0) {
+      // 已过期
+      status = 'expired';
+      displayText = `已过期 ${Math.abs(daysLeft)} 天`;
+    } else if (daysLeft === 0) {
+      // 今天到期
+      status = 'warning';
+      displayText = '今天到期';
+    } else if (daysLeft <= warningDays) {
+      // 即将到期（在预警天数内）
+      status = 'warning';
+      displayText = `剩余 ${daysLeft} 天`;
+    } else {
+      // 正常
+      displayText = `剩余 ${daysLeft} 天`;
+    }
+    
+    return { daysLeft, status, displayText };
   },
 
   loadTasks() {
@@ -46,7 +97,7 @@ Page({
   },
 
   applyFilters() {
-    let { tasks, searchQuery, currentType, priorityFilter, showDone } = this.data;
+    let { tasks, searchQuery, currentType, priorityFilter, showDone, warningDays } = this.data;
     
     let res = tasks.filter(t => {
       // 1. Status
@@ -70,6 +121,16 @@ Page({
         return t.title.toLowerCase().includes(q) || (t.desc && t.desc.toLowerCase().includes(q));
       }
       return true;
+    });
+
+    // 为每个任务添加截止日期状态信息（用于高亮显示）
+    res = res.map(task => {
+      const deadlineStatus = this.calculateDeadlineStatus(task.deadline, warningDays);
+      return {
+        ...task,
+        deadlineStatus: deadlineStatus.status,
+        deadlineDisplay: deadlineStatus.displayText
+      };
     });
 
     // Custom sorting: Incomplete first, then Priority (High>Med>Low), then Deadline
